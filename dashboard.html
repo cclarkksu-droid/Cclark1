@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chris's Dashboard — April 20, 2026</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --surface: #1a1d27;
+      --surface2: #22263a;
+      --border: #2e3349;
+      --accent-green: #22c55e;
+      --accent-blue: #3b82f6;
+      --accent-gold: #f59e0b;
+      --accent-red: #ef4444;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --radius: 14px;
+      --radius-sm: 8px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
+      min-height: 100vh;
+      padding: 0 0 48px 0;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: linear-gradient(135deg, #1a1d27 0%, #0f1117 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 28px 40px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .header-icon {
+      width: 52px;
+      height: 52px;
+      background: linear-gradient(135deg, var(--accent-blue), #6366f1);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      box-shadow: 0 4px 20px rgba(59,130,246,0.35);
+    }
+
+    .header-title h1 {
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .header-title p {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      margin-top: 3px;
+    }
+
+    .header-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+    }
+
+    .date-badge {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 6px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .updated-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .status-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      background: var(--accent-green);
+      border-radius: 50%;
+      margin-right: 5px;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    /* ── LAYOUT ── */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 36px 40px 0;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .section-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .section-icon.golf { background: rgba(34,197,94,0.15); }
+    .section-icon.school { background: rgba(59,130,246,0.15); }
+
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .section-subtitle {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .section-divider {
+      height: 1px;
+      background: var(--border);
+      margin-bottom: 24px;
+      opacity: 0.6;
+    }
+
+    /* ── PGA TOURNAMENT CARDS ── */
+    .pga-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 18px;
+      margin-bottom: 44px;
+    }
+
+    .tournament-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: transform 0.18s, box-shadow 0.18s;
+    }
+
+    .tournament-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 36px rgba(0,0,0,0.45);
+    }
+
+    .card-top-banner {
+      height: 6px;
+    }
+
+    .banner-major { background: linear-gradient(90deg, #f59e0b, #f97316); }
+    .banner-signature { background: linear-gradient(90deg, #3b82f6, #8b5cf6); }
+    .banner-regular { background: linear-gradient(90deg, #22c55e, #10b981); }
+
+    .card-body {
+      padding: 20px 22px 22px;
+    }
+
+    .card-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .event-type-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .badge-major {
+      background: rgba(245,158,11,0.15);
+      color: var(--accent-gold);
+      border: 1px solid rgba(245,158,11,0.3);
+    }
+
+    .badge-signature {
+      background: rgba(59,130,246,0.15);
+      color: var(--accent-blue);
+      border: 1px solid rgba(59,130,246,0.3);
+    }
+
+    .badge-regular {
+      background: rgba(34,197,94,0.15);
+      color: var(--accent-green);
+      border: 1px solid rgba(34,197,94,0.3);
+    }
+
+    .card-date {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .tournament-name {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 5px;
+      letter-spacing: -0.01em;
+    }
+
+    .tournament-course {
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    .tournament-course span { color: var(--text-muted); }
+
+    .winner-block {
+      background: var(--surface2);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .winner-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 800;
+      flex-shrink: 0;
+      color: white;
+    }
+
+    .av-gold { background: linear-gradient(135deg, #d97706, #f59e0b); }
+    .av-blue { background: linear-gradient(135deg, #1d4ed8, #3b82f6); }
+    .av-green { background: linear-gradient(135deg, #15803d, #22c55e); }
+
+    .winner-info { flex: 1; }
+
+    .winner-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .winner-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .winner-nationality {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      margin-top: 1px;
+    }
+
+    .score-block {
+      text-align: right;
+    }
+
+    .score-number {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--accent-green);
+      line-height: 1;
+    }
+
+    .score-label {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .card-footer {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .card-footer strong {
+      color: var(--text-secondary);
+    }
+
+    /* ── FedEx Standings Strip ── */
+    .fedex-strip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 24px;
+      margin-bottom: 44px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .fedex-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .fedex-players {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      flex: 1;
+    }
+
+    .fedex-player {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface2);
+      border-radius: 8px;
+      padding: 6px 12px 6px 8px;
+    }
+
+    .rank-circle {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .rank-1 { background: #d97706; color: white; }
+    .rank-2 { background: #6b7280; color: white; }
+    .rank-3 { background: #92400e; color: white; }
+    .rank-other { background: var(--border); color: var(--text-secondary); }
+
+    .fedex-name {
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .fedex-pts {
+      font-size: 0.75rem;
+      color: var(--accent-blue);
+      font-weight: 600;
+      margin-left: 2px;
+    }
+
+    /* ── SCHOOL EMAIL CARDS ── */
+    .email-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 16px;
+      margin-bottom: 44px;
+    }
+
+    .email-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      transition: transform 0.18s, box-shadow 0.18s;
+      position: relative;
+    }
+
+    .email-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(0,0,0,0.4);
+    }
+
+    .email-card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .email-category-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-top: 4px;
+      flex-shrink: 0;
+    }
+
+    .dot-finance { background: var(--accent-gold); }
+    .dot-academic { background: #a78bfa; }
+    .dot-events { background: var(--accent-blue); }
+    .dot-admin { background: var(--accent-green); }
+    .dot-medical { background: var(--accent-red); }
+
+    .email-subject {
+      font-size: 0.92rem;
+      font-weight: 650;
+      color: var(--text-primary);
+      line-height: 1.35;
+      flex: 1;
+    }
+
+    .email-date-tag {
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      background: var(--surface2);
+      padding: 3px 9px;
+      border-radius: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .email-category-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .cat-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+    }
+
+    .cat-finance { color: var(--accent-gold); }
+    .cat-academic { color: #a78bfa; }
+    .cat-events { color: var(--accent-blue); }
+    .cat-admin { color: var(--accent-green); }
+    .cat-medical { color: var(--accent-red); }
+
+    .email-summary {
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .action-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 11px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: rgba(239,68,68,0.1);
+      color: #fca5a5;
+      border: 1px solid rgba(239,68,68,0.25);
+      border-radius: 6px;
+      padding: 4px 10px;
+    }
+
+    .info-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 11px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: rgba(34,197,94,0.08);
+      color: #86efac;
+      border: 1px solid rgba(34,197,94,0.2);
+      border-radius: 6px;
+      padding: 4px 10px;
+    }
+
+    /* ── FOOTER ── */
+    .dash-footer {
+      text-align: center;
+      padding: 28px 40px 0;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      border-top: 1px solid var(--border);
+      margin-top: 16px;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 700px) {
+      header { padding: 20px 20px 18px; }
+      .container { padding: 24px 20px 0; }
+      .pga-grid, .email-grid { grid-template-columns: 1fr; }
+      .fedex-strip { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════ HEADER ══════════════════════ -->
+<header>
+  <div class="header-left">
+    <div class="header-icon">📊</div>
+    <div class="header-title">
+      <h1>Chris's Dashboard</h1>
+      <p>PGA Tour &amp; Glendower School at a glance</p>
+    </div>
+  </div>
+  <div class="header-meta">
+    <div class="date-badge">📅 Monday, April 20, 2026</div>
+    <div class="updated-label"><span class="status-dot"></span>Last updated: 20 Apr 2026, 12:00 PM</div>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- ══════════════════════ PGA SECTION ══════════════════════ -->
+  <div style="margin-top: 36px;">
+    <div class="section-header">
+      <div class="section-icon golf">⛳</div>
+      <div>
+        <div class="section-title">Recent PGA Tour Results</div>
+        <div class="section-subtitle">Last 3 tournaments · 2026 season</div>
+      </div>
+    </div>
+    <div class="section-divider"></div>
+
+    <div class="pga-grid">
+
+      <!-- Card 1 — RBC Heritage (most recent) -->
+      <div class="tournament-card">
+        <div class="card-top-banner banner-signature"></div>
+        <div class="card-body">
+          <div class="card-meta-row">
+            <span class="event-type-badge badge-signature">Signature Event</span>
+            <span class="card-date">Apr 14–19, 2026</span>
+          </div>
+          <div class="tournament-name">RBC Heritage</div>
+          <div class="tournament-course">Harbour Town Golf Links <span>· Hilton Head Island, SC</span></div>
+          <div class="winner-block">
+            <div class="winner-avatar av-blue">MF</div>
+            <div class="winner-info">
+              <div class="winner-label">🏆 Winner</div>
+              <div class="winner-name">Matt Fitzpatrick</div>
+              <div class="winner-nationality">🏴󠁧󠁢󠁥󠁮󠁧󠁿 England · Won in playoff</div>
+            </div>
+            <div class="score-block">
+              <div class="score-number">−</div>
+              <div class="score-label">Playoff</div>
+            </div>
+          </div>
+          <div class="card-footer">
+            <strong>Runner-up:</strong> Scottie Scheffler (tied, lost on 1st playoff hole) &nbsp;·&nbsp;
+            <strong>Purse:</strong> $20M &nbsp;·&nbsp; <strong>Winner's share:</strong> $3.6M
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 — The Masters -->
+      <div class="tournament-card">
+        <div class="card-top-banner banner-major"></div>
+        <div class="card-body">
+          <div class="card-meta-row">
+            <span class="event-type-badge badge-major">⭐ Major</span>
+            <span class="card-date">Apr 6–13, 2026</span>
+          </div>
+          <div class="tournament-name">The Masters Tournament</div>
+          <div class="tournament-course">Augusta National Golf Club <span>· Augusta, GA</span></div>
+          <div class="winner-block">
+            <div class="winner-avatar av-gold">RM</div>
+            <div class="winner-info">
+              <div class="winner-label">🏆 Winner</div>
+              <div class="winner-name">Rory McIlroy</div>
+              <div class="winner-nationality">🇮🇪 Northern Ireland · Back-to-back 🟢</div>
+            </div>
+            <div class="score-block">
+              <div class="score-number">−12</div>
+              <div class="score-label">276 total</div>
+            </div>
+          </div>
+          <div class="card-footer">
+            <strong>Runner-up:</strong> Scottie Scheffler (−11) by 1 shot &nbsp;·&nbsp;
+            Historic: only 4th player ever to win back-to-back green jackets (joining Nicklaus, Faldo &amp; Tiger)
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 — The Players Championship -->
+      <div class="tournament-card">
+        <div class="card-top-banner banner-signature"></div>
+        <div class="card-body">
+          <div class="card-meta-row">
+            <span class="event-type-badge badge-signature">Signature Event</span>
+            <span class="card-date">Mar 12–15, 2026</span>
+          </div>
+          <div class="tournament-name">THE PLAYERS Championship</div>
+          <div class="tournament-course">TPC Sawgrass <span>· Ponte Vedra Beach, FL</span></div>
+          <div class="winner-block">
+            <div class="winner-avatar av-green">CY</div>
+            <div class="winner-info">
+              <div class="winner-label">🏆 Winner</div>
+              <div class="winner-name">Cameron Young</div>
+              <div class="winner-nationality">🇺🇸 USA · Come-from-behind win</div>
+            </div>
+            <div class="score-block">
+              <div class="score-number">−13</div>
+              <div class="score-label">275 total</div>
+            </div>
+          </div>
+          <div class="card-footer">
+            <strong>Runner-up:</strong> Matt Fitzpatrick (−12) by 1 shot &nbsp;·&nbsp;
+            Young came from 4 back on Sunday &nbsp;·&nbsp; His 2nd PGA Tour victory
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /pga-grid -->
+
+    <!-- FedEx Cup Strip -->
+    <div class="fedex-strip">
+      <div class="fedex-label">⚡ FedExCup Standings (Est.)</div>
+      <div class="fedex-players">
+        <div class="fedex-player">
+          <div class="rank-circle rank-1">1</div>
+          <div class="fedex-name">Rory McIlroy</div>
+          <div class="fedex-pts">★ Leading</div>
+        </div>
+        <div class="fedex-player">
+          <div class="rank-circle rank-2">2</div>
+          <div class="fedex-name">Matt Fitzpatrick</div>
+          <div class="fedex-pts">High pts</div>
+        </div>
+        <div class="fedex-player">
+          <div class="rank-circle rank-3">3</div>
+          <div class="fedex-name">Scottie Scheffler</div>
+          <div class="fedex-pts">Multiple T2s</div>
+        </div>
+        <div class="fedex-player">
+          <div class="rank-circle rank-other">4</div>
+          <div class="fedex-name">Cameron Young</div>
+          <div class="fedex-pts">Players win</div>
+        </div>
+      </div>
+      <div style="font-size:0.72rem;color:var(--text-muted);margin-left:auto;">700 pts to winner per Signature/Major &nbsp;|&nbsp; Top 70 qualify for Playoffs</div>
+    </div>
+
+  </div><!-- /PGA section -->
+
+  <!-- ══════════════════════ SCHOOL SECTION ══════════════════════ -->
+  <div>
+    <div class="section-header">
+      <div class="section-icon school">🏫</div>
+      <div>
+        <div class="section-title">Glendower School — Email Updates</div>
+        <div class="section-subtitle">Emelia Clark · Recent messages from Glendower Prep</div>
+      </div>
+    </div>
+    <div class="section-divider"></div>
+
+    <div class="email-grid">
+
+      <!-- Email 1 — 2026-2027 Fees -->
+      <div class="email-card">
+        <div class="email-card-header">
+          <div class="email-category-dot dot-finance"></div>
+          <div class="email-subject">Termly Fees — 2026/2027 Academic Year</div>
+          <div class="email-date-tag">30 Mar</div>
+        </div>
+        <div class="email-category-row">
+          <div class="email-category-dot dot-finance"></div>
+          <div class="cat-label cat-finance">Finance</div>
+        </div>
+        <div class="email-summary">
+          Glendower sent through termly fee information for Reception to Prep for the upcoming 2026–2027 academic year. Worth reviewing and planning for ahead of next term.
+        </div>
+        <div class="action-tag">⚠️ Action: Review fee schedule for next year</div>
+      </div>
+
+      <!-- Email 2 — Summer Term info -->
+      <div class="email-card">
+        <div class="email-card-header">
+          <div class="email-category-dot dot-admin"></div>
+          <div class="email-subject">Summer Term 2026 — New Messages Bundle</div>
+          <div class="email-date-tag">27 Mar</div>
+        </div>
+        <div class="email-category-row">
+          <div class="email-category-dot dot-admin"></div>
+          <div class="cat-label cat-admin">Admin</div>
+        </div>
+        <div class="email-summary">
+          Bundle of 3 school messages relating to Summer Term sent via the parent portal, including updates and information for the upcoming term starting after the Easter break.
+        </div>
+        <div class="info-tag">ℹ️ Check parent portal for full messages</div>
+      </div>
+
+      <!-- Email 3 — Fees invoice -->
+      <div class="email-card">
+        <div class="email-card-header">
+          <div class="email-category-dot dot-finance"></div>
+          <div class="email-subject">Glendower Fees — Summer Term 2026 Invoice</div>
+          <div class="email-date-tag">27 Mar</div>
+        </div>
+        <div class="email-category-row">
+          <div class="email-category-dot dot-finance"></div>
+          <div class="cat-label cat-finance">Finance</div>
+        </div>
+        <div class="email-summary">
+          Invoice for Emelia Clark's Summer Term 2026 fees sent by Yolanda from the fees office. A copy has also been published to the parent portal. Queries to fees@glendowerprep.org.
+        </div>
+        <div class="action-tag">⚠️ Action: Pay Summer 2026 term fees</div>
+      </div>
+
+      <!-- Email 4 — Parent Survey -->
+      <div class="email-card">
+        <div class="email-card-header">
+          <div class="email-category-dot dot-admin"></div>
+          <div class="email-subject">Parent Survey — 3 Messages in Bundle</div>
+          <div class="email-date-tag">25 Mar</div>
+        </div>
+        <div class="email-category-row">
+          <div class="email-category-dot dot-admin"></div>
+          <div class="cat-label cat-admin">Admin</div>
+        </div>
+        <div class="email-summary">
+          Bundle of 3 messages including a Parent Survey — the school is seeking feedback from parents. Completing this helps inform school decisions and improvements.
+        </div>
+        <div class="action-tag">⚠️ Action: Complete parent survey</div>
+      </div>
+
+      <!-- Email 5 — 11+ Outcomes -->
+      <div class="email-card">
+        <div class="email-card-header">
+          <div class="email-category-dot dot-academic"></div>
+          <div class="email-subject">11+ Outcomes — 12 Messages (Important)</div>
+          <div class="email-date-tag">16 Mar</div>
+        </div>
+        <div class="email-category-row">
+          <div class="email-category-dot dot-academic"></div>
+          <div class="cat-label cat-academic">Academic</div>
+        </div>
+        <div class="email-summary">
+          A large bundle of 12 messages relating to 11+ Outcomes — these are likely secondary school entrance exam results and next steps. This is a significant batch worth reviewing carefully in the parent portal.
+        </div>
+        <div class="action-tag">⚠️ Action: Review 11+ outcomes in portal</div>
+      </div>
+
+      <!-- Email 6 — Spring Assessment Results -->
+      <div class="email-card">
+        <div class="email-card-header">
+          <div class="email-category-dot dot-academic"></div>
+          <div class="email-subject">Spring Assessment Results — Atom Quest</div>
+          <div class="email-date-tag">13 Mar</div>
+        </div>
+        <div class="email-category-row">
+          <div class="email-category-dot dot-academic"></div>
+          <div class="cat-label cat-academic">Academic</div>
+        </div>
+        <div class="email-summary">
+          Emelia's Spring Assessment results via Atom Quest are available. Atom Quest is an online assessment platform used by many prep schools to benchmark and track pupil progress in key subjects.
+        </div>
+        <div class="info-tag">ℹ️ Check portal for Emelia's scores</div>
+      </div>
+
+      <!-- Email 7 — Science Week -->
+      <div class="email-card">
+        <div class="email-card-header">
+          <div class="email-category-dot dot-events"></div>
+          <div class="email-subject">Science Week — 5 Messages in Bundle</div>
+          <div class="email-date-tag">18 Mar</div>
+        </div>
+        <div class="email-category-row">
+          <div class="email-category-dot dot-events"></div>
+          <div class="cat-label cat-events">Events</div>
+        </div>
+        <div class="email-summary">
+          Five messages from Science Week activities at Glendower. Likely includes details of experiments, events, and any parent-facing activities associated with the school's Science Week celebrations.
+        </div>
+        <div class="info-tag">ℹ️ FYI — school event recap</div>
+      </div>
+
+      <!-- Email 8 — Spring Gala -->
+      <div class="email-card">
+        <div class="email-card-header">
+          <div class="email-category-dot dot-events"></div>
+          <div class="email-subject">Spring Gala 2026 — Payment Confirmed</div>
+          <div class="email-date-tag">16 Mar</div>
+        </div>
+        <div class="email-category-row">
+          <div class="email-category-dot dot-events"></div>
+          <div class="cat-label cat-events">Events</div>
+        </div>
+        <div class="email-summary">
+          Confirmation received from EMS (Emma Live) that your payment for the Glendower Spring Gala 2026 was processed successfully. Transaction details are in the email and also viewable in your EMS account.
+        </div>
+        <div class="info-tag">✅ Payment confirmed — no action needed</div>
+      </div>
+
+      <!-- Email 9 — Club Selection -->
+      <div class="email-card">
+        <div class="email-card-header">
+          <div class="email-category-dot dot-events"></div>
+          <div class="email-subject">Summer Term 2026 — Club Selection Form</div>
+          <div class="email-date-tag">9 Mar</div>
+        </div>
+        <div class="email-category-row">
+          <div class="email-category-dot dot-events"></div>
+          <div class="cat-label cat-events">Clubs &amp; Activities</div>
+        </div>
+        <div class="email-summary">
+          The Summer Term 2026 Club Selection Form has been sent out — you need to choose which after-school clubs or enrichment activities Emelia will participate in for the summer term. Forms typically have an early deadline.
+        </div>
+        <div class="action-tag">⚠️ Action: Submit club selection for Emelia</div>
+      </div>
+
+      <!-- Email 10 — Emelia's elbow -->
+      <div class="email-card">
+        <div class="email-card-header">
+          <div class="email-category-dot dot-medical"></div>
+          <div class="email-subject">Quick Note — Emelia's Elbow Update</div>
+          <div class="email-date-tag">10 Mar</div>
+        </div>
+        <div class="email-category-row">
+          <div class="email-category-dot dot-medical"></div>
+          <div class="cat-label cat-medical">Wellbeing</div>
+        </div>
+        <div class="email-summary">
+          Donna Wai from Glendower provided an update on a wound on Emelia's elbow. You responded warmly thanking the school for their support and care. Wound appears to be on the mend.
+        </div>
+        <div class="info-tag">✅ Resolved — school monitoring elbow</div>
+      </div>
+
+      <!-- Email 11 — Wellbeing -->
+      <div class="email-card">
+        <div class="email-card-header">
+          <div class="email-category-dot dot-admin"></div>
+          <div class="email-subject">Wellbeing — 3 Messages in Bundle</div>
+          <div class="email-date-tag">20 Mar</div>
+        </div>
+        <div class="email-category-row">
+          <div class="email-category-dot dot-admin"></div>
+          <div class="cat-label cat-admin">Wellbeing</div>
+        </div>
+        <div class="email-summary">
+          Three messages from the school covering wellbeing-related topics. Glendower regularly communicates on pupil and family wellbeing initiatives — check the parent portal for the specific content.
+        </div>
+        <div class="info-tag">ℹ️ Review in parent portal</div>
+      </div>
+
+      <!-- Email 12 — Reminder -->
+      <div class="email-card">
+        <div class="email-card-header">
+          <div class="email-category-dot dot-admin"></div>
+          <div class="email-subject">Reminder — 2 Messages in Bundle</div>
+          <div class="email-date-tag">23 Mar</div>
+        </div>
+        <div class="email-category-row">
+          <div class="email-category-dot dot-admin"></div>
+          <div class="cat-label cat-admin">Admin</div>
+        </div>
+        <div class="email-summary">
+          A bundle of 2 reminder messages from Glendower — subject lines suggest these may be deadline reminders for outstanding forms, payments, or upcoming school events. Check the parent portal for specifics.
+        </div>
+        <div class="action-tag">⚠️ Action: Check what you're being reminded about</div>
+      </div>
+
+    </div><!-- /email-grid -->
+  </div><!-- /school section -->
+
+</div><!-- /container -->
+
+<div class="dash-footer">
+  Built for Chris Clark &nbsp;·&nbsp; Data sourced from PGA Tour / Golf Channel &amp; Gmail (Glendower Prep) &nbsp;·&nbsp; April 20, 2026
+</div>
+
+</body>
+</html>
